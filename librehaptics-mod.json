@@ -1,0 +1,70 @@
+{
+  "schemaVersion": 3,
+  "id": "pc-Morrigan",
+  "name": "The Morrigan",
+  "version": "0.1.0-beta",
+  "author": "Kiessar",
+  "description": "Clean-room LibreHaptics UE4SS haptics for The Morrigan (Steam appid 985260, Unreal Engine). LhUE4SS Lua mod + bundled LhUe4ssBridge.exe speaking the LH Native ABI (UDP 127.0.0.1:19800 + SHM). 12 LHFX rules, 12 effect tags; generic engine hooks (TakeDamage/OnLanded/OnStartCrouch) on the first launch, game-specific hooks added from the game's own reflection dump after the discovery run.",
+  "protocols": [
+    "LH Native"
+  ],
+  "categories": [
+    "pcvr"
+  ],
+  "targets": {
+    "pcvr": {
+      "steamAppId": 985260,
+      "steamFolderName": "The Morrigan",
+      "executableNames": [
+        "TheMorrigan-Win64-Shipping.exe"
+      ],
+      "protonSupport": "unknown",
+      "installPathHints": [
+        "steamapps/common/The Morrigan"
+      ],
+      "releaseUrl": "https://github.com/Kiessar/librehaptics-mod-Morrigan/releases",
+      "modLoader": "ue4ss",
+      "note": "UE4SS Lua haptics mod LhUE4SS + bundled bin/LhUe4ssBridge.exe (LH Native ABI: 64-byte packets to UDP 127.0.0.1:19800 + Windows SHM ring, SendSetActiveGame(pc-Morrigan)). 12 LHFX rules, 12 effect tags. Installs under the game's The Morrigan/TheMorrigan/Binaries/Win64/ue4ss/Mods/LhUE4SS (enabled.txt, no mods.txt edit). Requires UE4SS v4.0.0 in that folder (dwmapi.dll + ue4ss/; NOT bundled - it would overwrite the user's mods.txt); the first launch is a discovery run (generic engine hooks fire, reflection dump written), game-specific hooks follow from the game's own dump.",
+      "detection": {
+        "matchMode": "all",
+        "versionSource": "auto",
+        "rules": [
+          {
+            "type": "file",
+            "path": "The Morrigan/TheMorrigan/Binaries/Win64/ue4ss/Mods/LhUE4SS",
+            "fileName": "enabled.txt"
+          }
+        ]
+      },
+      "install": {
+        "steps": [
+          {
+            "kind": "mod_zip",
+            "fileName": "pc-Morrigan-0.1.0-beta.zip",
+            "assetPattern": "pc-Morrigan-*.zip",
+            "targetPath": "The Morrigan/TheMorrigan/Binaries/Win64",
+            "writeVersionMarker": false,
+            "downloadUrl": "https://github.com/Kiessar/librehaptics-mod-Morrigan/releases/download/v0.1.0-beta/pc-Morrigan-0.1.0-beta.zip",
+            "sha256": "05f9df14e93d52926ea4e0873169bb574a198593c920bede60be814609968804",
+            "version": "0.1.0-beta"
+          }
+        ]
+      },
+      "uninstall": {
+        "uninstallApk": false,
+        "removeLocalPack": true,
+        "deleteTrackedFiles": true,
+        "deleteFiles": [
+          {
+            "path": "The Morrigan/TheMorrigan/Binaries/Win64/ue4ss/Mods/LhUE4SS",
+            "fileName": "enabled.txt"
+          }
+        ],
+        "deleteFolders": [
+          "The Morrigan/TheMorrigan/Binaries/Win64/ue4ss/Mods/LhUE4SS"
+        ],
+        "preservePaths": []
+      }
+    }
+  }
+}
